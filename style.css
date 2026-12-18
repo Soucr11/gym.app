@@ -1,0 +1,341 @@
+:root {
+  --bg: #044550;
+  --card: #086E77;
+  --card-2: #199396;
+  --texto: #f4fbfa;
+  --texto-suave: #9FD3CD;
+  --verde: #4FB3AE;
+  --azul: #9FD3CD;
+  --naranja: #4FB3AE;
+  --morado: #9FD3CD;
+  --rojo: #ff7b7b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--texto);
+  padding: 16px;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 2px;
+}
+
+.header h1 {
+  font-size: 1.5rem;
+}
+
+.subtitulo {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  text-transform: capitalize;
+}
+
+.btn-icono {
+  background: var(--card);
+  border: 1px solid var(--card-2);
+  color: var(--texto);
+  font-size: 1.2rem;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid rgba(159, 211, 205, 0.18);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card h2 {
+  font-size: 1.1rem;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-gym {
+  background: var(--bg);
+  color: var(--texto-suave);
+  border: 2px solid var(--verde);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-gym.activo {
+  background: var(--texto-suave);
+  border-color: var(--texto-suave);
+  color: var(--bg);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stat-box {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+
+.stat-num {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--texto-suave);
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  opacity: 0.85;
+}
+
+.calendario-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.85rem;
+}
+
+.tip {
+  color: var(--texto-suave);
+  font-size: 0.75rem;
+}
+
+.calendario {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.dia-cal {
+  background: var(--bg);
+  color: var(--texto-suave);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 8px 0;
+  font-size: 0.8rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.dia-cal.hoy {
+  border-color: var(--texto);
+  color: var(--texto);
+}
+
+.dia-cal.gym {
+  background: var(--verde);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.macro-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.macro-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.barra {
+  background: var(--bg);
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progreso {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  transition: width 0.25s ease;
+}
+
+.progreso.cal { background: var(--texto-suave); }
+.progreso.carb { background: var(--verde); }
+.progreso.prot { background: #d4f1ee; }
+
+.rapidos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btn-rapido {
+  background: var(--bg);
+  color: var(--texto);
+  border: 1px solid var(--card-2);
+  border-radius: 99px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.btn-rapido:hover {
+  background: var(--card-2);
+}
+
+.form-comida {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+input {
+  background: var(--bg);
+  color: var(--texto);
+  border: 1px solid var(--card-2);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+input::placeholder {
+  color: rgba(159, 211, 205, 0.65);
+}
+
+.btn-primario {
+  background: var(--texto-suave);
+  color: var(--bg);
+  border: none;
+  border-radius: 10px;
+  padding: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-secundario {
+  background: var(--card-2);
+  color: var(--texto);
+  border: none;
+  border-radius: 10px;
+  padding: 11px;
+  cursor: pointer;
+}
+
+.subtitulo-lista {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+  margin-top: 4px;
+}
+
+.lista-comidas {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-comida {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.item-info strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.item-info span {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.btn-borrar {
+  background: transparent;
+  color: var(--rojo);
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 69, 80, 0.82);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.modal.oculto {
+  display: none;
+}
+
+.modal-contenido {
+  background: var(--card);
+  border: 1px solid var(--card-2);
+  width: 100%;
+  max-width: 360px;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-contenido label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.modal-acciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 6px;
+}
